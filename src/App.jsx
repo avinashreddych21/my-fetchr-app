@@ -89,6 +89,9 @@ export default function App() {
   const [trackingOrder, setTrackingOrder] = useState(null);
   const [trackStep, setTrackStep] = useState(0);
 
+  // LOGO FALLBACK STATE
+  const [logoSrc, setLogoSrc] = useState('/logo-full.jpeg');
+
   useEffect(() => {
     const active = storage.currentUser();
     if (active) {
@@ -273,7 +276,13 @@ export default function App() {
           <div className="p-8 rounded-[2rem] shadow-2xl text-white relative overflow-hidden" style={{ background: HEADER_GRADIENT }}>
             <div className="flex justify-between items-center mb-10 relative z-10">
               <div className="h-10 bg-white rounded-lg p-1 px-4 flex items-center shadow-md">
-                 <img src="/logo-full.jpeg" alt="Fetchr Logo" className="h-full object-contain" />
+                 {/* UPDATED LOGO WITH FALLBACK */}
+                 <img 
+                    src={logoSrc} 
+                    alt="Fetchr Logo" 
+                    className="h-full object-contain" 
+                    onError={() => setLogoSrc('/logo-icon.png')} 
+                 />
               </div>
               <div className="flex gap-3">
                 <button onClick={() => setView('profile')} className="bg-white/20 p-2.5 rounded-xl"><User size={20} /></button>
@@ -325,6 +334,8 @@ export default function App() {
       </div>
     );
   };
+
+  // ... (rest of the render functions remain same)
 
   const renderProfile = () => (
     <div className="min-h-screen bg-white flex flex-col pb-8">
